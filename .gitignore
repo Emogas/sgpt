@@ -1,0 +1,6 @@
+.env
+storage/logs/
+storage/cache/
+vendor/
+scratch/
+storage/logs/admin_pass.txt

@@ -1,0 +1,29 @@
+# ============================================================
+# SGPT - storage/.htaccess
+# Bloqueia TODO o acesso HTTP direto a este directório.
+# Os ficheiros (PDFs, DOCX, etc.) só podem ser acedidos
+# através dos controllers PHP (DocumentController, LibraryController)
+# que verificam autenticação e permissões antes de servir o conteúdo.
+# ============================================================
+
+# Desativar a listagem do directório
+Options -Indexes
+
+# Bloquear execução de PHP
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8
+php_flag engine off
+
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Bloquear acesso direto a TODOS os ficheiros
+# (PDFs, DOCX, ZIP, imagens, etc. devem ser servidos pelo PHP)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
